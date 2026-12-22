@@ -23,18 +23,18 @@ window.SITE = {
     linkedin: "https://www.linkedin.com/in/soheechae/",
   },
 
-  // 피그마와 같은 2열 3행입니다. 한 칸에 블록을 여러 개 넣으면 아래로 이어집니다.
+  // 2열 그리드입니다. 한 줄에 [왼쪽 칸, 오른쪽 칸]이 들어가고, 칸 사이 간격은 모두 같습니다.
+  // 한 칸에 블록을 여러 개 넣으면 같은 간격으로 아래로 이어집니다.
   about: [
-    // 1행
     [
       [
         {
-          heading: "Features & Exhibitions",
+          heading: "Press & Recognition",
           items: [
-            { title: "Milan Design Week", meta: ["Italy", "2026"] },
-            { title: "Creative Boom", meta: ["London", "2026"] },
-            { title: "Creative Lives in Progress", meta: ["London", "2026"] },
-            { title: "It’s Nice That, Ones to Watch", meta: ["London", "2025"] },
+            { title: "Creative Boom", meta: ["2026"] },
+            { title: "Creative Lives in Progress", meta: ["2026"] },
+            { title: "It’s Nice That", meta: ["Ones to Watch, 2025"] },
+            { title: "K-Design Award", meta: ["Winner, 2024"] },
           ],
         },
       ],
@@ -49,13 +49,13 @@ window.SITE = {
         },
       ],
     ],
-    // 2행
     [
       [
         {
           heading: "Experience",
           items: [
-            { title: "Project Room", meta: ["2026–Present"] },
+            { title: "Project Room", meta: ["2026"] },
+            { title: "Layer/Ply", meta: ["2025–Present"] },
             { title: "Miridih", meta: ["2024"] },
             { title: "oVice", meta: ["2021–2023"] },
           ],
@@ -67,40 +67,61 @@ window.SITE = {
           list: [
             "Art Direction",
             "Creative Strategy",
-            "Research",
             "Brand Identity",
             "Graphic Design",
             "Typography",
             "Editorial Design",
-            "Packaging",
-            "Object Making",
-            "Website Design",
-            "Social Media Content",
-            "Application",
+            "Packaging Design",
+            "Motion Graphics",
+            "Object Design",
+            "Digital Design",
           ],
         },
       ],
     ],
-    // 3행
     [
       [
         {
           heading: "Selected Projects",
           items: [
-            { title: "Unlimited Edition", meta: ["2026"] },
-            { title: "Granola", meta: ["Creative Project", "2026"] },
-            { title: "Hanyang University", meta: ["Industry partner, IC-PBL Motion Graphics course", "2026"] },
-            { title: "LLLounge Seoul: Human in the Making", meta: ["2026"] },
-            { title: "Open Studio / Prototype", meta: ["2026"] },
-            { title: "Yejisa", meta: ["Branding", "London", "2026"] },
-            { title: "Comun Landscape Architecture Studio", meta: ["Branding", "London", "2026"] },
-            { title: "Iyde", meta: ["Branding", "Paris", "2026"] },
+            { title: "Granola", meta: ["Creative Campaign", "UK, 2026"] },
+            { title: "Hanyang University", meta: ["Industry Partnership", "South Korea, 2026"] },
+            { title: "Yejisa", meta: ["Branding", "UK, 2026"] },
+            { title: "Comun", meta: ["Branding", "UK, 2026"] },
+            { title: "Iyde", meta: ["Branding", "France, 2026"] },
           ],
         },
       ],
       [
-        { heading: "Fields", list: ["Fashion", "Beauty", "Lifestyle", "Technology", "Exhibition", "Publishing"] },
+        {
+          heading: "Fields",
+          list: [
+            "Fashion",
+            "Beauty",
+            "Lifestyle",
+            "Hospitality",
+            "Technology",
+            "Art & Culture",
+            "Publishing",
+            "Exhibitions & Events",
+          ],
+        },
       ],
+    ],
+    [
+      [
+        {
+          heading: "Exhibitions",
+          items: [
+            { title: "Unlimited Edition 18", meta: ["2026"] },
+            { title: "LLLounge Seoul", meta: ["2026"] },
+            { title: "Milan Design Week", meta: ["2026"] },
+            { title: "Open Studio / Prototype", meta: ["2026"] },
+            { title: "RCA Graduate Show", meta: ["2025"] },
+          ],
+        },
+      ],
+      [],
     ],
   ],
 };

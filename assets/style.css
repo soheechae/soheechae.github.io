@@ -107,15 +107,16 @@ button.tile:hover, .tile.is-current, button.tile:focus-visible { opacity: 1; }
   scrollbar-width: none;
 }
 .about::-webkit-scrollbar { display: none; }
-/* Figma's rows start at 40, 379 and 630; a row only grows if its text wraps past that. */
+/* Two columns; every section is the same distance from the one above it. */
 .about-grid {
+  --section-gap: 44px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: minmax(339px, auto) minmax(251px, auto) auto;
   column-gap: var(--gutter);
+  row-gap: var(--section-gap);
 }
-.about-cell { padding-bottom: 29px; overflow-wrap: break-word; }
-.about-cell > div + div { margin-top: 29px; }
+.about-cell { overflow-wrap: break-word; }
+.about-cell > div + div { margin-top: var(--section-gap); }
 .about h2 { margin-bottom: 14px; font: inherit; color: var(--ink); }
 .about ul { list-style: none; }
 .about .entry + .entry { margin-top: 14px; }
