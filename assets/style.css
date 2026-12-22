@@ -1,0 +1,220 @@
+/* Grid from the Figma frame (1920): 12 columns of 147, 12 gutter, 12 margin.
+   --step is one column plus its gutter, so column n starts at margin + (n - 1) * step. */
+:root {
+  --bg: #f9f9f9;
+  --ink: #000;
+  --text: #606060;
+  --soft: #7e7e7e;
+  --caption: #949494;
+  --faint: #bebebe;
+  --tile: #d8d8d8;
+  --gutter: 12px;
+  --page: 100vw;
+  --step: calc((var(--page) - var(--gutter)) / 12);
+  --images-left: calc(var(--gutter) + 3 * var(--step));
+  --images-width: calc(6 * var(--step) - var(--gutter));
+  /* The intro sentence and "Visual Designer" share this spot, so one replaces the other in place. */
+  --statement-top: 379px;
+  --where-top: 442px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: var(--bg);
+  scrollbar-width: none;
+  -webkit-text-size-adjust: 100%;
+}
+html::-webkit-scrollbar { display: none; }
+
+body {
+  /* One size, one weight. Hierarchy comes from colour alone. */
+  font: 500 12px/normal "Asta Sans", "Apple SD Gothic Neo", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+a, button { color: inherit; font: inherit; text-decoration: none; }
+button { background: none; border: 0; cursor: pointer; text-align: left; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+/* Intro */
+.intro { display: none; }
+.js .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: block;
+  background: var(--bg);
+  text-align: center;
+  cursor: pointer;
+  animation: intro-out 1.6s ease 4.6s forwards;
+}
+.intro p {
+  position: absolute;
+  top: var(--statement-top);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  opacity: 0;
+  animation: intro-in 1.8s ease 0.7s forwards;
+}
+.js .intro.is-skipped { animation: intro-out 0.5s ease forwards; }
+@keyframes intro-in { to { opacity: 1; } }
+@keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+
+/* Header */
+.header { position: fixed; inset: 0 0 auto; z-index: 20; height: 0; }
+.name, .nav-about, .nav-contact { position: absolute; top: 17px; white-space: nowrap; }
+.name { left: var(--gutter); }
+.nav-about { left: calc(var(--gutter) + var(--step)); }
+.nav-contact { left: calc(var(--gutter) + 2 * var(--step)); }
+
+.index {
+  --tile-gap: calc(var(--page) * 6 / 1920);
+  position: absolute;
+  top: 0;
+  left: var(--images-left);
+  width: var(--images-width);
+  padding: 21px 0 24px;
+  background: var(--bg);
+}
+.index-tiles { display: flex; gap: var(--tile-gap); }
+/* The tiles share the main image column exactly, edge to edge. */
+.tile {
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 59 / 39;
+  background: var(--tile) center / cover;
+  opacity: 0.42;
+  transition: opacity 0.25s;
+}
+button.tile:hover, .tile.is-current, button.tile:focus-visible { opacity: 1; }
+
+/* About, Contact */
+.panel { position: fixed; top: 40px; z-index: 15; color: var(--text); }
+.panel[hidden] { display: none; }
+.about {
+  left: calc(var(--gutter) + var(--step));
+  width: calc(2 * var(--step) - var(--gutter));
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  padding-bottom: 40px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.about::-webkit-scrollbar { display: none; }
+/* Figma's rows start at 40, 379 and 630; a row only grows if its text wraps past that. */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(339px, auto) minmax(251px, auto) auto;
+  column-gap: var(--gutter);
+}
+.about-cell { padding-bottom: 29px; overflow-wrap: break-word; }
+.about-cell > div + div { margin-top: 29px; }
+.about h2 { margin-bottom: 14px; font: inherit; color: var(--ink); }
+.about ul { list-style: none; }
+.about .entry + .entry { margin-top: 14px; }
+.about .meta { display: block; color: var(--caption); }
+.pending { color: var(--faint); }
+
+.contact {
+  left: calc(var(--gutter) + 2 * var(--step));
+  color: var(--text);
+}
+/* Above the index tiles, so the one-line email is never covered. */
+.contact { z-index: 25; }
+.contact li { list-style: none; white-space: nowrap; }
+.contact li + li { margin-top: 14px; }
+.contact .email { user-select: all; -webkit-user-select: all; }
+.contact .copy { display: block; color: var(--caption); }
+.panel a:hover, .contact .copy:hover { color: var(--ink); }
+
+/* Hero */
+.hero { position: relative; height: 672px; text-align: center; color: var(--soft); }
+.statement {
+  position: absolute;
+  top: var(--statement-top);
+  left: 50%;
+  transform: translateX(-50%);
+  font: inherit;
+  white-space: nowrap;
+}
+/* "Based in …" stays centred; the city and the time sit a fixed distance either side of it at any width. */
+.where {
+  --side-gap: 120px;
+  position: absolute;
+  top: var(--where-top);
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 16px;
+  white-space: nowrap;
+}
+.based { cursor: default; }
+.side { position: absolute; top: 0; color: var(--ink); white-space: pre; visibility: hidden; }
+.side-left { right: calc(100% + var(--side-gap)); text-align: left; }
+.side-right { left: calc(100% + var(--side-gap)); text-align: right; font-variant-numeric: tabular-nums; }
+.side span { display: block; }
+.availability { display: block; margin-top: 2px; color: var(--faint); }
+/* Shown at once on hover, no motion; "Open to Remote" blinks twice, then stays. */
+.is-open .side { visibility: visible; }
+.is-open .availability { animation: blink-twice 0.64s steps(1) 0.3s both; }
+@keyframes blink-twice { 0%, 50%, 100% { opacity: 1; } 25%, 75% { opacity: 0; } }
+
+/* Projects */
+.projects { padding-bottom: 160px; }
+.footer { margin-left: var(--images-left); padding-bottom: 40px; }
+.footer a:hover { color: var(--caption); }
+.project {
+  width: var(--images-width);
+  margin-left: var(--images-left);
+  padding-bottom: 73px;
+  scroll-margin-top: 96px;
+}
+.frames {
+  position: relative;
+  overflow: hidden;
+  background: #ececec;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.frames.is-dragging { cursor: grabbing; }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; pointer-events: none; }
+.frame.is-shown { visibility: visible; }
+.caption { position: relative; margin-top: 15px; }
+.caption h2 { font: inherit; }
+.roles { margin-top: 29px; list-style: none; min-height: 14px; }
+.description {
+  max-width: calc(5 * var(--step) - var(--gutter));
+  margin-top: 28px;
+  color: var(--caption);
+  white-space: pre-line;
+}
+
+
+@media (max-width: 899px) {
+  :root { --images-left: var(--gutter); --images-width: calc(100vw - 2 * var(--gutter)); }
+  .header::before { content: ""; position: absolute; inset: 0 0 auto; height: 44px; background: var(--bg); }
+  .nav-about { left: 40%; }
+  .nav-contact { left: auto; right: var(--gutter); }
+  .index { --tile-gap: 3px; top: 40px; padding: 4px 0 22px; }
+  .about, .contact { top: 40px; left: 0; width: 100%; padding: 0 var(--gutter) 40px; background: var(--bg); z-index: 25; }
+  .contact { padding-bottom: 20px; }
+  .hero { height: 460px; }
+  :root { --statement-top: 230px; --where-top: 293px; }
+  .where { display: flex; flex-wrap: wrap; width: calc(100vw - 2 * var(--gutter)); }
+  .based { order: -1; flex: 1 0 100%; margin-bottom: 14px; }
+  .side { position: static; flex: 1 0 50%; }
+  .description { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-open .availability { animation: none; }
+  .js .intro, .js .intro p { animation-duration: 0.01s; }
+}
